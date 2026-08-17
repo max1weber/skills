@@ -1,0 +1,31 @@
+# Minimal Hermes profile for a dark-factory host.
+# Copy to ~/.hermes/config.yaml and replace angle-bracket values.
+
+model:
+  provider: custom
+  # Option A: local Ollama daemon signed into Ollama Cloud.
+  base_url: http://127.0.0.1:11434/v1
+  # Direct Ollama Cloud uses Ollama's /api surface. Use it here only through a Hermes
+  # provider or bridge that exposes OpenAI-compatible /v1/chat/completions.
+  default: gpt-oss:120b-cloud
+  context_length: 64000
+  api_key: ""
+
+terminal:
+  # Use docker or ssh for stronger host separation once the workflow is stable.
+  backend: local
+  cwd: "<absolute-path-to-target-repo>"
+  timeout: 1800
+  env_passthrough:
+    - OLLAMA_API_KEY
+    - GH_TOKEN
+    - GITHUB_TOKEN
+    - FACTORY_AUTONOMY
+    - FACTORY_NOTIFY_CMD
+
+agent:
+  require_verification_after_edits: true
+  clarify_timeout: 3600
+
+dashboard:
+  show_token_analytics: true
